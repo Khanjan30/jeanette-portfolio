@@ -32,7 +32,7 @@
       med: 'Cardboard, newspaper, acrylic paint, lacquer paint, foam clay (sculpted water drops), and fiber clay; acrylic on wood panel backdrop', size: '36 × 24 × 36 in.',
       q: 'A suspended human figure exists within the movement of water and stingrays, exploring the coexistence of external uncertainty and internal resolve.',
       text: 'Newspaper remains visible across the figure, allowing an everyday material associated with passing time to become part of a moment held indefinitely. A suspended, artist-painted backdrop extends the relationship between the figure and its environment.' },
-    { slug: 'where-i-begin', title: 'Where I Begin', year: 2026, n: 4,
+    { slug: 'where-i-begin', title: 'Where I Begin', year: 2026, n: 8,
       med: 'Original plant fiber-based clay, newspaper, cardboard, acrylic paint, wire, and copper mesh', size: '36 × 48 × 36 in.',
       q: 'A single choice can create ripples that begin to reshape our reality.',
       text: 'A stingray emerges from a suspended moment of impact, surrounded by water held in a permanent state of movement. The clouds painted across the body of the stingray embody the possibility of a new reality built through action, contrasting the freedom of the sky with the physical constraints of the water. By suspending this initial moment of impact, I explore the point at which a decision begins to transform the world around us.' },
