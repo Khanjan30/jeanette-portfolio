@@ -20,7 +20,7 @@
   grid.innerHTML = WORKS.map((w, i) => `
     <li class="wk" data-i="${i}">
       <button type="button" class="wk-tile" data-cursor="See more" aria-label="${w.title}, ${w.year}. See more">
-        ${Array.from({ length: w.n }, (_, k) => `<img src="${src(w, k, true)}" alt="" loading="lazy" decoding="async" class="${k ? '' : 'on'}">`).join('')}
+        ${Array.from({ length: w.n }, (_, k) => k ? `<img data-src="${src(w, k, true)}" alt="" decoding="async">` : `<img src="${src(w, 0, true)}" alt="" loading="lazy" decoding="async" class="on">`).join('')}
         ${w.n > 1 ? `<span class="wk-bars" aria-hidden="true">${Array.from({ length: w.n }, (_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</span>` : ''}
         <span class="wk-info"><span class="wk-t">${w.title}</span><span class="wk-y">${w.year}</span><span class="wk-more">See more</span></span>
       </button>
@@ -30,7 +30,19 @@
   grid.querySelectorAll('.wk').forEach(li => {
     const w = WORKS[+li.dataset.i], tile = li.querySelector('.wk-tile'), imgs = [...tile.querySelectorAll('img')], bars = [...tile.querySelectorAll('.wk-bars i')];
     let cur = 0;
-    const show = k => { if (k === cur) return; imgs[cur].classList.remove('on'); bars[cur] && bars[cur].classList.remove('on'); cur = k; imgs[k].classList.add('on'); bars[k] && bars[k].classList.add('on'); };
+    // the other photos load the moment the pointer arrives; a photo only appears once it has actually loaded, so a square is never blank
+    const ready = im => im.complete && im.naturalWidth > 0;
+    const warm = () => imgs.forEach(im => { if (!im.src && im.dataset.src) im.src = im.dataset.src; });
+    let want = 0;
+    const paint = k => { imgs[cur].classList.remove('on'); bars[cur] && bars[cur].classList.remove('on'); cur = k; imgs[k].classList.add('on'); bars[k] && bars[k].classList.add('on'); };
+    const show = k => {
+      want = k; if (k === cur) return;
+      warm(); const im = imgs[k];
+      if (ready(im)) paint(k); else im.addEventListener('load', () => { if (want === k) paint(k); }, { once: true });
+    };
+    tile.addEventListener('pointerenter', warm, { once: true });
+    // warm every square shortly after the grid scrolls into view
+    new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { setTimeout(warm, 400); ob.disconnect(); } }, { rootMargin: '200px' }).observe(tile);
     if (hoverable && w.n > 1) {
       tile.addEventListener('pointermove', e => { const r = tile.getBoundingClientRect(); show(Math.min(w.n - 1, Math.floor((e.clientX - r.left) / r.width * w.n))); });
       tile.addEventListener('pointerleave', () => show(0));
