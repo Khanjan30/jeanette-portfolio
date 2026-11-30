@@ -257,6 +257,9 @@
   .cv-y{font-size:12px;letter-spacing:.08em;color:var(--ink-soft);padding-top:3px}
   .cv-t{font-family:var(--serif);font-size:clamp(16px,1.35vw,18px);line-height:1.35}
   .cv-t small{display:block;margin-top:3px;font-family:var(--sans);font-size:12.5px;color:var(--ink-soft)}
+  .cv-contact{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(40px,5vw,64px);padding-top:clamp(24px,3vw,34px);border-top:1px solid var(--line)}
+  .cv-contact p{font-family:var(--serif);font-size:clamp(20px,2vw,26px)}
+  .cv-contact a.cta{margin:0;z-index:0}
   @media (max-width:860px){.cv-grid{grid-template-columns:1fr}.cv-block li{grid-template-columns:70px 1fr}}
   .themes{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
   @media (max-width:860px){.themes{grid-template-columns:1fr 1fr}}
@@ -284,10 +287,10 @@
   .contact{text-align:center;padding-bottom:80px}
   .contact h2{font-family:var(--serif);font-weight:200;font-size:clamp(56px,12vw,200px);line-height:.9;letter-spacing:-.04em}
   .contact h2 i{color:var(--clay)}
-  .contact a.cta{display:inline-flex;align-items:center;gap:16px;margin-top:46px;padding:20px 36px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;position:relative;overflow:hidden;cursor:none;transition:color .5s}
-  .contact a.cta::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
-  .contact a.cta:hover{color:var(--paper)}
-  .contact a.cta:hover::before{transform:none}
+  .contact a.cta,.cv-contact a.cta{display:inline-flex;align-items:center;gap:16px;margin-top:46px;padding:20px 36px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;position:relative;overflow:hidden;cursor:none;transition:color .5s}
+  .contact a.cta::before,.cv-contact a.cta::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+  .contact a.cta:hover,.cv-contact a.cta:hover{color:var(--paper)}
+  .contact a.cta:hover::before,.cv-contact a.cta:hover::before{transform:none}
   footer{display:flex;justify-content:space-between;padding:28px clamp(20px,4vw,56px);border-top:1px solid var(--line);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
 
   .reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s cubic-bezier(.2,.8,.2,1),transform 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -417,7 +420,7 @@
   <div class="label"><em>07</em> Resume</div>
   <div class="cv">
     <div class="cv-head">
-      <h2>Resume</h2>
+      <h2>Jeanette Janvier Sembrat</h2>
       <p>Sculpture and installation artist and high school art teacher, based in Santa Cruz, California.</p>
     </div>
     <div class="cv-grid">
@@ -465,6 +468,10 @@
         <li><span class="cv-y">2014–2016</span><span class="cv-t">Art Instructor<small>Sunny Slope Farms</small></span></li>
       </ul>
     </div>
+    </div>
+    <div class="cv-contact">
+      <p>Want to reach Jeanette? Send her a message.</p>
+      <a class="cta" href="contact.html">Contact her <span>→</span></a>
     </div>
   </div>
 </section>
