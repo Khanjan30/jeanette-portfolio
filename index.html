@@ -272,11 +272,11 @@
   .cv-contact p{font-family:var(--serif);font-size:clamp(20px,2vw,26px)}
   .cv-contact a.cta{margin:0;z-index:0}
   @media (max-width:860px){.cv-grid{grid-template-columns:1fr}.cv-block li{grid-template-columns:70px 1fr}}
-  /* 04: soft pastels taken from her work (stingray blue, sunset yellow, water aqua, lavender sky); a light tint at rest, the full colour on hover */
+  /* 04: the newspaper shows through at rest; on hover each box fills with a soft blue taken from her stingrays and water */
   .themes{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
   @media (max-width:860px){.themes{grid-template-columns:1fr 1fr}}
   @media (max-width:520px){.themes{grid-template-columns:1fr}}
-  .theme{padding:40px 26px 50px;background:color-mix(in srgb,var(--c) 30%,transparent);border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
+  .theme{padding:40px 26px 50px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
   .theme::before{content:"";position:absolute;inset:0;background:var(--c);transform:translateY(101%);transition:transform .8s cubic-bezier(.7,0,.2,1);z-index:0}
   .theme:hover::before{transform:none}
   .theme > *{position:relative;z-index:1;transition:color .6s}
@@ -401,10 +401,10 @@
 <section>
   <div class="label"><em>04</em> What makes the work</div>
   <div class="themes">
-    <div class="theme" style="--c:#bcc3f2"><span class="n">i.</span><h4>Everyday materials</h4><p>Things anyone in the world could pick up. Nothing rare, nothing precious.</p></div>
-    <div class="theme" style="--c:#f2dfa2"><span class="n">ii.</span><h4>Vision</h4><p>Seeing a whole world inside what others walk past.</p></div>
-    <div class="theme" style="--c:#bfe2dc"><span class="n">iii.</span><h4>Skill</h4><p>The hand work that turns flat, plain matter into form, light and space.</p></div>
-    <div class="theme" style="--c:#d6cdef"><span class="n">iv.</span><h4>Lived experience</h4><p>Each piece begins with something felt: resilience, change, holding on.</p></div>
+    <div class="theme" style="--c:#b7c4ec"><span class="n">i.</span><h4>Everyday materials</h4><p>Things anyone in the world could pick up. Nothing rare, nothing precious.</p></div>
+    <div class="theme" style="--c:#bccfe6"><span class="n">ii.</span><h4>Vision</h4><p>Seeing a whole world inside what others walk past.</p></div>
+    <div class="theme" style="--c:#c3d3df"><span class="n">iii.</span><h4>Skill</h4><p>The hand work that turns flat, plain matter into form, light and space.</p></div>
+    <div class="theme" style="--c:#a9b8dd"><span class="n">iv.</span><h4>Lived experience</h4><p>Each piece begins with something felt: resilience, change, holding on.</p></div>
   </div>
 </section>
 
