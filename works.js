@@ -10,7 +10,7 @@
     { slug: 'an-instant-without-end', title: 'An Instant Without End', year: 2026, n: 2, line: 'Rings of light and shadow, held in place.' },
     { slug: 'a-moment-held-open', title: 'A Moment Held Open', year: 2026, n: 2, line: 'A splash, frozen the instant it lands.' },
     { slug: 'against-the-current', title: 'Against the Current', year: 2026, n: 5, line: 'A face pushing up through the wave.' },
-    { slug: 'where-i-begin', title: 'Where I Begin', year: 2026, n: 4, line: 'A splash that opens into sky.' },
+    { slug: 'where-i-begin', title: 'Where I Begin', year: 2026, n: 8, line: 'A splash that opens into sky.' },
     { slug: 'break-the-cycle', title: 'Break the Cycle', year: 2026, n: 3, materials: 'Paper, plant fiber, vinyl, cardboard', line: 'A wave closes into a circle. The stingrays break through.' }
   ];
   const src = (w, i, thumb) => `art/work/${w.slug}-${i}${thumb ? '-t' : ''}.webp`;
