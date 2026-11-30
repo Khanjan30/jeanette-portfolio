@@ -5,7 +5,7 @@
   const WORKS = [
     { slug: 'the-feeling-of-falling', title: 'The Feeling of Falling', year: 2022, n: 6, line: 'A figure in free fall, held in mid-air.' },
     { slug: 'where-i-once-stood', title: 'Where I Once Stood', year: 2026, n: 2, line: 'Three white stingrays swim up out of the painting.' },
-    { slug: 'what-remains-of-gravity', title: 'What Remains of Gravity', year: 2026, n: 6, line: 'Feet land in a splash as paper stingrays rise away.' },
+    { slug: 'what-remains-of-gravity', title: 'What Remains of Gravity', year: 2026, n: 6, pos: { 0: '50% 92%', 1: '50% 92%', 2: '50% 92%' }, line: 'Feet land in a splash as paper stingrays rise away.' },
     { slug: 'the-space-between', title: 'The Space Between', year: 2026, n: 3, line: 'Fragments hanging, halfway through scattering.' },
     { slug: 'an-instant-without-end', title: 'An Instant Without End', year: 2026, n: 2, line: 'Rings of light and shadow, held in place.' },
     { slug: 'a-moment-held-open', title: 'A Moment Held Open', year: 2026, n: 2, line: 'A splash, frozen the instant it lands.' },
@@ -13,6 +13,8 @@
     { slug: 'where-i-begin', title: 'Where I Begin', year: 2026, n: 8, line: 'A splash that opens into sky.' },
     { slug: 'break-the-cycle', title: 'Break the Cycle', year: 2026, n: 3, materials: 'Paper, plant fiber, vinyl, cardboard', line: 'A wave closes into a circle. The stingrays break through.' }
   ];
+  // pos moves the crop of a photo inside its grid square, e.g. to keep feet in view
+  const fp = (w, k) => w.pos && w.pos[k] ? ` style="object-position:${w.pos[k]}"` : '';
   const src = (w, i, thumb) => `art/work/${w.slug}-${i}${thumb ? '-t' : ''}.webp`;
   const grid = document.getElementById('workGrid'); if (!grid) return;
   const hoverable = matchMedia('(hover:hover)').matches;
@@ -20,7 +22,7 @@
   grid.innerHTML = WORKS.map((w, i) => `
     <li class="wk" data-i="${i}">
       <button type="button" class="wk-tile" data-cursor="See more" aria-label="${w.title}, ${w.year}. See more">
-        ${Array.from({ length: w.n }, (_, k) => k ? `<img data-src="${src(w, k, true)}" alt="" decoding="async">` : `<img src="${src(w, 0, true)}" alt="" loading="lazy" decoding="async" class="on">`).join('')}
+        ${Array.from({ length: w.n }, (_, k) => k ? `<img data-src="${src(w, k, true)}" alt="" decoding="async"${fp(w, k)}>` : `<img src="${src(w, 0, true)}" alt="" loading="lazy" decoding="async" class="on"${fp(w, 0)}>`).join('')}
         ${w.n > 1 ? `<span class="wk-bars" aria-hidden="true">${Array.from({ length: w.n }, (_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</span>` : ''}
         <span class="wk-info"><span class="wk-t">${w.title}</span><span class="wk-y">${w.year}</span><span class="wk-more">See more</span></span>
       </button>
