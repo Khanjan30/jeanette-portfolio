@@ -14,7 +14,7 @@
       med: 'Acrylic on hardwood, original plant fiber-based clay, cardboard, steel wire, and lacquer paint', size: '60 × 36 × 24 in.',
       q: 'What happens when the circumstances that once justified our decisions no longer exist?',
       text: 'This piece investigates how our circumstances influence our reasoning, decisions, and perceptions. Three stingrays extend beyond the painted surface of a rapidly moving waterfall, contrasting their adaptive movement with an environment in constant flux. Moving between pictorial and physical space, the stingrays exist independently of the painted surface while remaining visually connected to it. The work explores the freedom to move beyond the circumstances that once defined us.' },
-    { slug: 'what-remains-of-gravity', title: 'What Remains of Gravity', year: 2026, n: 6,
+    { slug: 'what-remains-of-gravity', title: 'What Remains of Gravity', year: 2026, n: 6, pos: { 0: '50% 92%', 1: '50% 92%', 2: '50% 92%' },
       med: 'Handmade paper, fiber clay, copper mesh, wire, and foam clay (sculpted water drops); acrylic on wood backdrop', size: '48 × 24 × 24 in.',
       q: 'What if the weight of our reality could be overcome by a single decision?',
       text: 'How far could we fly if fear no longer held us in place? The stingray carries a fragmented human figure, suspended between dissolution and transformation. The delicate paper forms and the spaces between them challenge the physical weight associated with the human body. A suspended backdrop painted by the artist extends the sculptural environment, allowing color, light, and shadow to become a part of the work.' },
@@ -40,6 +40,8 @@
       med: 'Paper, original plant fiber-based clay, vinyl, cardboard, copper mesh, wire, and acrylic on canvas', size: '72 × 84 × 60 in.',
       caps: { 1: 'Detail highlighting the relationship between the opaque sculpted water and the translucent, iridescent stingrays. The smooth, liquid-like surface demonstrates the material possibilities of my original fiber-based clay, allowing rigid sculptural forms to convey water’s movement and apparent weightlessness.' } }
   ];
+  // pos moves the crop of a photo inside its grid square, e.g. to keep feet in view
+  const fp = (w, k) => w.pos && w.pos[k] ? ` style="object-position:${w.pos[k]}"` : '';
   const src = (w, i, thumb) => `art/work/${w.slug}-${i}${thumb ? '-t' : ''}.webp`;
   const grid = document.getElementById('workGrid'); if (!grid) return;
   const hoverable = matchMedia('(hover:hover)').matches;
@@ -47,7 +49,7 @@
   grid.innerHTML = WORKS.map((w, i) => `
     <li class="wk" data-i="${i}">
       <button type="button" class="wk-tile" data-cursor="See more" aria-label="${w.title}, ${w.year}. See more">
-        ${Array.from({ length: w.n }, (_, k) => k ? `<img data-src="${src(w, k, true)}" alt="" decoding="async">` : `<img src="${src(w, 0, true)}" alt="" loading="lazy" decoding="async" class="on">`).join('')}
+        ${Array.from({ length: w.n }, (_, k) => k ? `<img data-src="${src(w, k, true)}" alt="" decoding="async"${fp(w, k)}>` : `<img src="${src(w, 0, true)}" alt="" loading="lazy" decoding="async" class="on"${fp(w, 0)}>`).join('')}
         ${w.n > 1 ? `<span class="wk-bars" aria-hidden="true">${Array.from({ length: w.n }, (_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</span>` : ''}
         <span class="wk-info"><span class="wk-t">${w.title}</span><span class="wk-y">${w.year}</span><span class="wk-more">See more</span></span>
       </button>
